@@ -1,6 +1,8 @@
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.TreeMap;
 import java.util.Comparator;
+import java.util.Scanner;
 class Trie {
 	Trie[] alphabets;
 	boolean is_word_end;
@@ -104,36 +106,74 @@ class Trie {
 		}
 	}
 
-	public TreeMap<Integer, ArrayList<String>> search(String prefix, int target){
-                TreeMap<Integer, ArrayList<String>> mapped = new TreeMap<>();
+	public void search(String prefix, int target){
+                TreeMap<Integer, ArrayList<String>> mapped = new TreeMap<>(Comparator.reverseOrder());
 		char[] buffer = new char[100];
-                mapped = search_recursive(this, prefix, buffer, 0, 0, target, mapped);
+		int len = prefix.length();
+		int count = 0;
+                this.search_recursive(this, prefix, len,  buffer, 0, 0, mapped);
+		for (Integer ind:mapped.keySet()){
+			Collections.sort(mapped.get(ind), String.CASE_INSENSITIVE_ORDER);
+			for (String item:mapped.get(ind)){
+				if (count==target){
+					break;
+				}
+				System.out.println(ind+" - "+item);
+				count++;
+			}
+		}
         }
 
-        public TreeMap<Integer, ArrayList<String>> search_recursive(Trie itr, String prefix, char[] buffer, int ind, int changed, int target, TreeMap<Integer, ArrayList<String>>){
-                for (int i=0;i<256;i++){
-                        if (itr.alphabets[i]!=prefix[position]){
-				buffer[ind] = itr.alphabets[i];
-				search_recursive(itr	
-                        }
-                }
+        public void search_recursive(Trie itr, String prefix, int len, char[] buffer, int ind, int changed, TreeMap<Integer, ArrayList<String>> mapped){
+		if (itr.is_word_end && ind>=len){ 
+			if (!mapped.containsKey(itr.freq)){
+				mapped.put(itr.freq, new ArrayList<>());
+			} 
+			mapped.get(itr.freq).add(new String(buffer, 0, ind));
+		} 
+		if (ind>=len){
+			for (int i=0;i<256;i++){
+				if (itr.alphabets[i]!=null){
+					buffer[ind] = (char) i;
+					this.search_recursive(itr.alphabets[i], prefix, len, buffer, ind+1, changed+1, mapped);
+				}
+			}
+		} else {
+			int ascii = (int) prefix.charAt(ind);
+                	for (int i=0;i<256;i++){
+                       		if (itr.alphabets[i]!=null){
+					if (ascii==i) {
+						buffer[ind] = (char) ascii;
+						this.search_recursive(itr.alphabets[i], prefix, len, buffer, ind+1, changed, mapped);	
+					}
+                        	}
+                	}
+		}	
         }
 
 
 
 	public static void main(String[] main){
 		Trie sol = new Trie();
-		sol.add_word("apple", 30);
-		sol.add_word("banana", 10);
-		sol.add_word("cherry", 50);
-		sol.add_word("date", 20);
-		sol.add_word("elder", 40);
-		sol.add_word("banana", 35);
-		sol.add_word("fig", 30);
-		sol.delete_word("cherry");
-		sol.delete_word("grape");
-		sol.delete_word("apple");
-		sol.display_words();
+		sol.add_word("algorithm", 9500);
+		sol.add_word("array", 8000);
+		sol.add_word("algebra", 4200);
+		sol.add_word("arrays", 3000);
+		sol.add_word("allocate", 2800);
+		sol.add_word("allocation", 2500);
+		sol.add_word("algae", 1200);
+		sol.add_word("apple", 700);
+		sol.add_word("apply", 700);
+		sol.add_word("arrow", 600);
+		sol.add_word("bat", 400);
+		sol.add_word("bath", 150);
+		sol.add_word("alligator", 300);
+		
+		Scanner scanner = new Scanner(System.in);
+		String inp = scanner.nextLine();
+		inp = inp.toLowerCase();
+		int k = Integer.valueOf(scanner.nextLine());
+		sol.search(inp, k);
 	}
 
 }
