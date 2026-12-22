@@ -104,6 +104,22 @@ class Trie {
 		}
 	}
 
+	public TreeMap<Integer, ArrayList<String>> search(String prefix, int target){
+                TreeMap<Integer, ArrayList<String>> mapped = new TreeMap<>();
+		char[] buffer = new char[100];
+                mapped = search_recursive(this, prefix, buffer, 0, 0, target, mapped);
+        }
+
+        public TreeMap<Integer, ArrayList<String>> search_recursive(Trie itr, String prefix, char[] buffer, int ind, int changed, int target, TreeMap<Integer, ArrayList<String>>){
+                for (int i=0;i<256;i++){
+                        if (itr.alphabets[i]!=prefix[position]){
+				buffer[ind] = itr.alphabets[i];
+				search_recursive(itr	
+                        }
+                }
+        }
+
+
 
 	public static void main(String[] main){
 		Trie sol = new Trie();
