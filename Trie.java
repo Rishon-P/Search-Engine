@@ -150,8 +150,95 @@ class Trie {
                 	}
 		}	
         }
+	
+	public void typo_tolerance(String prefix, int target) {
+		TreeMap<Integer, ArrayList<String>> mapped = new TreeMap<>();
+		char[] buffer = new char[100];
+		int len = prefix.length();
+		int count = 0;
+		this.typo_tolerance_recursive(this, prefix, 0, target, len, buffer, 0, mapped);
+		for (Integer ind:mapped.keySet()){
+			if (ind>target){
+				break;
+			}
+			Collections.sort(mapped.get(ind), String.CASE_INSENSITIVE_ORDER);
+			for (String item:mapped.get(ind)){
+				System.out.println(ind+" - "+item);
+			}
+		}		
+	}
+		
+	public void typo_tolerance_recursive(Trie itr, String prefix, int distance, int allowed, int len, char[] buffer, int pos, TreeMap<Integer, ArrayList<String>> mapped){
+		if (itr.is_word_end){
+			if (!mapped.containsKey(distance)){
+				mapped.put(distance, new ArrayList<>());
+			}
+			mapped.get(distance).add(new String(buffer, 0, pos));
+		}		
+		if (pos>=len){
+			for (int i=0;i<256;i++){
+				if (itr.alphabets[i]!=null){
+					buffer[pos] = (char) i; 	
+					this.typo_tolerance_recursive(itr.alphabets[i], prefix, distance, allowed, len, buffer, pos+1, mapped);			
+				}
+			}
+		} else {
+			for (int i=0;i<256;i++){
+				if (itr.alphabets[i]!=null){
+					if (prefix.charAt(pos)==(char) i){
+						buffer[pos] = (char) i;
+						this.typo_tolerance_recursive(itr.alphabets[i], prefix, distance, allowed, len, buffer, pos+1, mapped);
+					} else {
+						if (distance>allowed){
+							continue;
+						}
+						buffer[pos] = (char) i;
+						this.typo_tolerance_recursive(itr.alphabets[i], prefix, distance+1, allowed, len, buffer, pos+1, mapped);
+					}
+				}
+			}
+		}
+	}
 
+	public void fuzzySearch(String prefix) {
+		char[] buffer = new char[100]	
+		int n = prefix.length();
+		int[][] arr = new int[101][n+1];
+		int a = 0;
+		for (int i=0;i<101;i++){
+			if (i==0){
+				int b = 0;
+				for (int j=0;j<n+1;j++){
+					arr[i][j] = b++;
+				}
+				continue;
+			}
+			arr[i][0] = a++;
+		}
+		TreeMap<Integer, ArrayList<String>> mapped = new TreeMap<>();
+		fuzzySearch_recursive(this, prefix, arr, buffer, 1, 1, 0, mapped);
+	}
 
+	public void fuzzySearch_recursive(Trie itr, String prefix, int[][] arr, char[] buffer, int m, int n, int p_ind, TreeMap<Integer, ArrayList<String>> mapped){
+		if (itr.is_word_end){
+			if (arr[m-1][n-1]<=1){
+				if (!mapped.containsKey(itr.freq)){
+					mapped = new TreeMap<Integer, ArrayList<String>>;	
+				}
+				mapped.get(itr.freq).add(new String(buffer, 0, ind);
+			}
+		}
+		for (int i=0;i<256;i++){
+			if (itr.alphabets[i]!=null){
+				int min = Math.min(arr[m-1][n] + 1, arr[m][n-1] + 1);
+				if (prefix.charAt(p_ind)==(char) i){
+					min = Math.min(min, arr[m-1][n-1] + 0);			
+				} else {
+					min = Math.min(min, arr[m-1][n-1] + 1);
+				} 					
+			}
+		}	
+	}		
 
 	public static void main(String[] main){
 		Trie sol = new Trie();
@@ -173,7 +260,7 @@ class Trie {
 		String inp = scanner.nextLine();
 		inp = inp.toLowerCase();
 		int k = Integer.valueOf(scanner.nextLine());
-		sol.search(inp, k);
+		sol.typo_tolerance(inp, k);
 	}
 
 }
