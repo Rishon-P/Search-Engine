@@ -1,0 +1,4 @@
+Algorithm design is fun. An algorithm solves a problem, and a good algorithm is fast!
+(Algebra) and the algae lab: an allocation of memory, allocate carefully.
+"Array," said Sam. Arrays are arrays; an array holds data.
+Apple and apply? Apple pie is great. Don't panic — it's well-known.
