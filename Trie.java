@@ -34,8 +34,8 @@ class Trie {
 				break;
 			}
 			
-		}	
-		System.out.println("Added the word : "+word);
+		}
+		System.out.println("Added the word - "+word);	
 	}
 
 	public void display_words(){
@@ -44,7 +44,7 @@ class Trie {
 		display_recursive(word, 0, this, mapped);
 		for (Integer ind:mapped.keySet()){
 			for (String item:mapped.get(ind)){
-				System.out.println(ind+" - "+item);
+				System.out.println(item + " " + ind);
 			}
 		}
 	}
@@ -199,7 +199,7 @@ class Trie {
 			for (int i=0;i<256;i++){
 				if (itr.alphabets[i]!=null){
 					for (int j=1;j<=n;j++){
-						int min = Math.min(arr[m-1][1] + 1, arr[m][j-1] + 1);
+						int min = Math.min(arr[m-1][j] + 1, arr[m][j-1] + 1);
 						if (prefix.charAt(j-1)==(char) i){
 							min = Math.min(min, arr[m-1][j-1] + 0);			
 						} else {
@@ -238,24 +238,22 @@ class Trie {
 				this.completeWord(itr.alphabets[i], buffer, p_ind+1, mapped, dist, level); 
 			}
 		}
+	}
+
+	public void combinedSearch(Trie trie, String input, int k) {
+		int lim = trie.search(input, k);
+		int n = input.length();
+		if (k==lim || n<3){
+			return;
+		} else {
+			trie.fuzzySearch(input, k-lim);
+		}	
 	} 
 
 
 	public static void main(String[] main){
 		Trie sol = new Trie();
-		sol.add_word("algorithm", 9500);
-                sol.add_word("array", 8000);
-                sol.add_word("algebra", 4200);
-                sol.add_word("arrays", 3000);
-                sol.add_word("allocate", 2800);
-                sol.add_word("allocation", 2500);
-                sol.add_word("algae", 1200);
-                sol.add_word("apple", 700);
-                sol.add_word("apply", 700);
-                sol.add_word("arrow", 600);
-                sol.add_word("bat", 400);
-                sol.add_word("bath", 150);
-                sol.add_word("alligator", 300);
+                sol.add_word("memory", 300);
 		Scanner scanner = new Scanner(System.in);
 		String inp = scanner.nextLine();
 		int k = Integer.valueOf(scanner.nextLine());

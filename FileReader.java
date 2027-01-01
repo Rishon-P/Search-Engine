@@ -39,19 +39,20 @@ class FileReader {
 					trie.add_word(to_add, 1);	
 				}
 			}
+			/* This is for word, freq
+			while (scanner.hasNextLine()){
+				String line = scanner.nextLine();
+				String[] words = line.trim().split(" ");
+				trie.add_word(words[0], Integer.valueOf(words[1]));
+			}
+			*/
 		} catch (Exception e) {
 			System.out.println("Error : "+e.getMessage());
 		}
 		trie.display_words();
 		Scanner scanner2 = new Scanner(System.in);
 		String inp = scanner2.nextLine().toLowerCase();
-		int lim = trie.search(inp, 5);
-		int n = inp.length();
-                if (5==lim || n<3) {
-                        return;
-                } else {
-                        trie.fuzzySearch(inp, 5-lim);
-                }
-
+		trie.combinedSearch(trie, inp, 5);
+		
 	}
 }
